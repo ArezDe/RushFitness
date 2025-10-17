@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://fitnessapp-backend-at3n.onrender.com",
+  baseURL: "https://fitnessapp-backend-at3n.onrender.com/api",
 });
 
 // User authentication
