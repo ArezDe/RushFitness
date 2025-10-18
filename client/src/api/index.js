@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:8080/api",
+  baseURL: process.env.REACT_APP_API_BASE_URL || "http://localhost:8080/api",
 });
 
 // User authentication
@@ -14,18 +14,16 @@ export const getDashboardDetails = async (token) =>
     headers: { Authorization: `Bearer ${token}` },
   });
 
-// FIXED: Match the exact backend route
 export const getWorkouts = async (token, date) => {
   const params = date ? { date } : {};
-  return API.get("/user/workout", {  // Changed to match your backend
+  return API.get("/user/workout", {
     headers: { Authorization: `Bearer ${token}` },
     params
   });
 };
 
-// FIXED: Match the exact backend route  
 export const addWorkout = async (token, data) =>
-  API.post("/user/workout", data, {  // Changed to match your backend
+  API.post("/user/workout", data, {
     headers: { Authorization: `Bearer ${token}` },
   });
 

@@ -1,0 +1,25 @@
+# Root ignores
+node_modules/
+package-lock.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Logs
+logs
+*.log
+
+# Env files
+.env
+server/.env
+client/.env
+
+# Build artifacts
+client/build/
+
+# Uploads (ephemeral in production)
+server/uploads/
+
+# OS
+.DS_Store
+Thumbs.db
