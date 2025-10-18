@@ -18,7 +18,7 @@ export const getWorkouts = async (token, date) => {
   const params = date ? { date } : {};
   return API.get("/user/workout", {
     headers: { Authorization: `Bearer ${token}` },
-    params
+    params,
   });
 };
 
