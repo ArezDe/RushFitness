@@ -6,7 +6,7 @@ import { MenuRounded } from "@mui/icons-material";
 import { Avatar } from "@mui/material";
 import { useDispatch } from "react-redux";
 import { logout } from "../redux/reducers/userSlice";
-import axios from "axios";
+import { getUser } from "../api";
 
 const Nav = styled.div`
   background-color: ${({ theme }) => theme.bg};
@@ -134,17 +134,19 @@ const MobileMenu = styled.ul`
   z-index: ${({ isOpen }) => (isOpen ? "1000" : "-1000")};
 `;
 
+const API_ORIGIN = (process.env.REACT_APP_API_BASE_URL || "").replace(/\/api$/, "");
+
 const Navbar = () => {
   const dispatch = useDispatch();
   const [isOpen, setisOpen] = useState(false);
   const [user, setUser] = useState(null);
 
   useEffect(() => {
+    const token = localStorage.getItem("fittrack-app-token");
+    if (!token) return;
     const fetchProfile = async () => {
       try {
-        const res = await axios.get("http://localhost:8080/api/users/profile", {
-          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
-        });
+        const res = await getUser(token);
         setUser(res.data);
       } catch (err) {
         console.error("Error fetching profile:", err);
@@ -183,7 +185,7 @@ const Navbar = () => {
 
         <UserContainer>
           <LinkR to="/profile">
-            <Avatar src={user?.img ? `http://localhost:8080${user.img}` : "/default-avatar.png"}>
+            <Avatar src={user?.img ? `${API_ORIGIN}${user.img}` : "/default-avatar.png"}>
               {!user?.img && user?.name?.[0]}
             </Avatar>
           </LinkR>

@@ -2,6 +2,9 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import axios from "axios";
 
+const API_BASE = process.env.REACT_APP_API_BASE_URL || "";
+const API_ORIGIN = API_BASE.replace(/\/api$/, "");
+
 const Container = styled.div`
   max-width: 600px;
   margin: auto;
@@ -56,7 +59,7 @@ const Profile = () => {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const res = await axios.get("http://localhost:8080/api/user/profile", {
+        const res = await axios.get(`${API_BASE}/user/profile`, {
           headers: { Authorization: `Bearer ${localStorage.getItem("fittrack-app-token")}` },
         });
         setUser(res.data);
@@ -97,7 +100,7 @@ const Profile = () => {
         formDataToSend.append("img", selectedFile);
       }
 
-      const res = await axios.put("http://localhost:8080/api/user/profile", formDataToSend, {
+      const res = await axios.put(`${API_BASE}/user/profile`, formDataToSend, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("fittrack-app-token")}`,
           "Content-Type": "multipart/form-data",
@@ -120,7 +123,7 @@ const Profile = () => {
         <form onSubmit={handleSubmit}>
           <div style={{ textAlign: "center" }}>
             <ProfileImage
-              src={selectedFile ? URL.createObjectURL(selectedFile) : user.img ? `http://localhost:8080${user.img}` : defaultAvatar}
+              src={selectedFile ? URL.createObjectURL(selectedFile) : user.img ? `${API_ORIGIN}${user.img}` : defaultAvatar}
               alt="Profile"
             />
             <input type="file" name="img" accept="image/*" onChange={handleFileChange} style={{ marginTop: "10px" }} />
@@ -140,7 +143,7 @@ const Profile = () => {
         </form>
       ) : (
         <div style={{ textAlign: "center" }}>
-          <ProfileImage src={user.img ? `http://localhost:8080${user.img}` : defaultAvatar} alt="Profile" />
+          <ProfileImage src={user.img ? `${API_ORIGIN}${user.img}` : defaultAvatar} alt="Profile" />
           <p><strong>Name:</strong> {user.name}</p>
           <p><strong>Email:</strong> {user.email}</p>
           <p><strong>Age:</strong> {user.age || "N/A"}</p>
